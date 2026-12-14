@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задачник — доска, календарь, Гант, архив</title>
+  <link rel="icon" href="info/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login hidden">
+    <div class="login-card">
+      <div class="logo" id="loginLogo"><img src="info/logo.png" alt="Логотип"></div>
+      <h1 id="appTitle">Задачник</h1>
+      <p class="muted">Выберите пользователя</p>
+      <div id="userList" class="user-list"></div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><div class="logo logo-sm" id="headerLogo"><img src="info/logo.png" alt="Логотип"></div><span id="headerTitle">Задачник</span></div>
+      <nav class="views" id="views">
+        <button class="view-btn active" data-view="board">Доска</button>
+        <button class="view-btn" data-view="calendar">Календарь</button>
+        <button class="view-btn" data-view="gantt">Гант</button>
+        <button class="view-btn" data-view="archive">Архив</button>
+      </nav>
+      <input id="search" class="search" placeholder="Поиск по названию…">
+      <div class="actions">
+        <button id="btnNewTask" class="btn btn-primary">+ Новая задача</button>
+        <button id="btnTeam" class="btn btn-ghost">Команда</button>
+        <div class="user-chip" id="userChip"></div>
+        <button id="btnLogout" class="btn btn-ghost">Выйти</button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice hidden"></div>
+    <div class="board-info muted" id="boardInfo"></div>
+    <main id="main"></main>
+    <footer class="hint muted">Данные хранятся в вашем браузере · <a href="#" id="btnSeed">сбросить демо-данные</a></footer>
+  </div>
+
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close>✕</button>
+      <form id="taskForm">
+        <input type="hidden" name="id">
+        <label>Название <span class="req">*</span><input name="title" required maxlength="120"></label>
+        <label>Описание <textarea name="desc" rows="3"></textarea></label>
+        <div class="grid2">
+          <label>Исполнитель <select name="assigneeId"></select></label>
+          <label>Приоритет <select name="priority">
+            <option value="low">Низкий</option><option value="mid">Средний</option><option value="high">Высокий</option>
+          </select></label>
+          <label>Дата начала <input type="date" name="start"></label>
+          <label>Срок <input type="date" name="due"></label>
+          <label>Статус <select name="status"></select></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger hidden" id="btnArchive">В архив</button>
+          <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+          <button type="submit" class="btn btn-primary" id="taskSave">Сохранить</button>
+        </div>
+      </form>
+      <div class="comments">
+        <h3>Комментарии</h3>
+        <div id="commentList"></div>
+        <form id="commentForm" class="comment-form">
+          <input name="text" placeholder="Написать комментарий…" required maxlength="500">
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close>✕</button>
+      <h2>Команда</h2>
+      <table class="table" id="teamTable"></table>
+      <form id="userForm" class="user-form">
+        <input name="name" placeholder="Имя сотрудника" required maxlength="60">
+        <select name="role">
+          <option value="employee">Сотрудник</option>
+          <option value="manager">Руководитель</option>
+          <option value="admin">Администратор</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
